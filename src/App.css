@@ -1,0 +1,358 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--surface-strong) 86%, white 14%);
+  border-bottom: 1px solid var(--stroke);
+}
+
+.brand {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand strong {
+  display: block;
+  color: var(--ink-strong);
+  font-size: 1rem;
+}
+
+.brand small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+}
+
+.brand-mark {
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quick-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.quick-nav a:hover {
+  color: var(--ink-strong);
+}
+
+main {
+  padding: 0 1.2rem;
+}
+
+.hero {
+  margin-top: 1.5rem;
+  padding: 4.2rem 1.4rem 3.2rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--stroke);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(250, 169, 116, 0.22), transparent 48%),
+    radial-gradient(circle at 85% 40%, rgba(110, 177, 198, 0.2), transparent 42%),
+    linear-gradient(180deg, #fffdfa, #fef8f2);
+}
+
+.hero h1 {
+  margin-top: 0.35rem;
+  max-width: 18ch;
+}
+
+.hero h1 span {
+  color: var(--brand-deep);
+}
+
+.lead {
+  max-width: 58ch;
+  color: var(--ink-soft);
+  margin: 1rem 0 0;
+}
+
+.hero-actions {
+  margin-top: 1.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cta-btn,
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.cta-btn {
+  padding: 0.7rem 1.1rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  box-shadow: var(--shadow-soft);
+}
+
+.cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(42, 120, 147, 0.2);
+}
+
+.link-btn {
+  padding: 0.7rem 1rem;
+  color: var(--ink-strong);
+  border: 1px solid var(--stroke);
+  background: var(--surface);
+}
+
+.link-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand);
+}
+
+.hero-points {
+  margin: 1.3rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.hero-points li {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+.section {
+  margin-top: 1.7rem;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  padding: 2.2rem 1.35rem;
+}
+
+.section-description {
+  max-width: 66ch;
+  color: var(--ink-soft);
+}
+
+.about-cards,
+.service-grid,
+.trust-grid,
+.photo-grid {
+  margin-top: 1.1rem;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.about-cards article,
+.service-card,
+.location-card,
+.trust-card {
+  border: 1px solid var(--stroke);
+  background: color-mix(in srgb, var(--surface) 86%, var(--surface-soft) 14%);
+  border-radius: var(--radius-lg);
+  padding: 1.05rem;
+}
+
+.service-grid,
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.trust-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.trust-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.6rem;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: linear-gradient(140deg, var(--accent), var(--accent-deep));
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.photo-card {
+  margin: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  background: #fff;
+}
+
+.photo-card img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.location-card {
+  margin-top: 1rem;
+}
+
+.location-actions {
+  margin-top: 0.9rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.contact .contact-box {
+  margin-top: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--brand) 46%, var(--stroke) 54%);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  background: color-mix(in srgb, var(--surface-soft) 70%, white 30%);
+}
+
+.phone-pill {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--brand-deep);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.disclaimer {
+  margin: 1.7rem 0;
+  border: 1px solid color-mix(in srgb, #c45f3c 22%, var(--stroke) 78%);
+  border-radius: var(--radius-xl);
+  background: #fff8f4;
+  padding: 1.5rem 1.2rem;
+}
+
+.footer {
+  border-top: 1px solid var(--stroke);
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 1.3rem 1rem 5.4rem;
+}
+
+.floating-call {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 50;
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--brand), var(--brand-deep));
+  padding: 0.8rem 1rem;
+  box-shadow: 0 14px 25px rgba(29, 108, 138, 0.25);
+}
+
+.reveal {
+  animation: rise 0.75s ease both;
+}
+
+.reveal:nth-of-type(2) {
+  animation-delay: 80ms;
+}
+
+.reveal:nth-of-type(3) {
+  animation-delay: 120ms;
+}
+
+.reveal:nth-of-type(4) {
+  animation-delay: 160ms;
+}
+
+.reveal:nth-of-type(5) {
+  animation-delay: 200ms;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 980px) {
+  .quick-nav {
+    display: none;
+  }
+
+  .about-cards,
+  .service-grid,
+  .trust-grid,
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .topbar {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .topbar .cta-btn {
+    display: none;
+  }
+
+  main {
+    padding: 0 0.75rem;
+  }
+
+  .hero {
+    padding: 3rem 1rem 2.2rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+}

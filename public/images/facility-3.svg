@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Placeholder waiting area photo">
+  <defs>
+    <linearGradient id="bg3" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f7ece4"/>
+      <stop offset="100%" stop-color="#d5edf4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg3)"/>
+  <rect x="100" y="155" width="1000" height="590" rx="32" fill="#fffcf9" stroke="#e5d9cc" stroke-width="6"/>
+  <rect x="170" y="470" width="230" height="150" rx="20" fill="#f0d2b4"/>
+  <rect x="450" y="470" width="230" height="150" rx="20" fill="#f0d2b4"/>
+  <rect x="730" y="470" width="230" height="150" rx="20" fill="#f0d2b4"/>
+  <circle cx="270" cy="340" r="70" fill="#cae5ef"/>
+  <circle cx="600" cy="300" r="90" fill="#cae5ef"/>
+  <circle cx="910" cy="340" r="70" fill="#cae5ef"/>
+  <text x="600" y="795" text-anchor="middle" font-family="Manrope, sans-serif" font-size="40" fill="#6b6357">Dummy Waiting Area Placeholder</text>
+</svg>

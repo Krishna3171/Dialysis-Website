@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Placeholder reception photo">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f9ece0"/>
+      <stop offset="100%" stop-color="#d6edf3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect x="120" y="170" width="960" height="560" rx="28" fill="#fffaf4" stroke="#e1d2be" stroke-width="6"/>
+  <rect x="190" y="250" width="380" height="90" rx="12" fill="#e8f3f7"/>
+  <rect x="190" y="380" width="620" height="28" rx="10" fill="#eddcca"/>
+  <rect x="190" y="432" width="520" height="28" rx="10" fill="#eddcca"/>
+  <rect x="190" y="484" width="420" height="28" rx="10" fill="#eddcca"/>
+  <circle cx="950" cy="470" r="120" fill="#f2b57d" opacity="0.45"/>
+  <text x="600" y="790" text-anchor="middle" font-family="Manrope, sans-serif" font-size="40" fill="#6a5f53">Dummy Reception Placeholder</text>
+</svg>
