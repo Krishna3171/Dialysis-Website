@@ -69,11 +69,11 @@ main {
   margin-top: 1.5rem;
   padding: 4.2rem 1.4rem 3.2rem;
   border-radius: var(--radius-xl);
-  border: 1px solid var(--stroke);
   background:
     radial-gradient(circle at 15% 15%, rgba(250, 169, 116, 0.22), transparent 48%),
     radial-gradient(circle at 85% 40%, rgba(110, 177, 198, 0.2), transparent 42%),
     linear-gradient(180deg, #fffdfa, #fef8f2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stroke) 70%, transparent 30%);
 }
 
 .hero h1 {
@@ -148,11 +148,25 @@ main {
 }
 
 .section {
-  margin-top: 1.7rem;
-  border: 1px solid var(--stroke);
-  border-radius: var(--radius-xl);
-  background: var(--surface);
-  padding: 2.2rem 1.35rem;
+  position: relative;
+  margin-top: 2.2rem;
+  padding: 2rem 0.35rem 1rem;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--brand) 18%, var(--stroke) 82%) 18%,
+    color-mix(in srgb, var(--accent) 22%, var(--stroke) 78%) 82%,
+    transparent 100%
+  );
 }
 
 .section-description {
@@ -163,12 +177,12 @@ main {
 .photo-grid {
   margin-top: 1.1rem;
 }
+
 .location-card,
 .trust-card {
-  border: 1px solid var(--stroke);
-  background: color-mix(in srgb, var(--surface) 86%, var(--surface-soft) 14%);
-  border-radius: var(--radius-lg);
-  padding: 1.05rem;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
 }
 
 .trust-card {
@@ -183,7 +197,9 @@ main {
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.2rem 0;
+  padding: 1.1rem 0 0.8rem;
+  border-left: 3px solid color-mix(in srgb, var(--brand) 45%, var(--stroke) 55%);
+  padding-left: 1rem;
 }
 
 .looper-slide {
@@ -198,6 +214,7 @@ main {
 
 .looper-slide p {
   color: var(--ink-soft);
+  max-width: 58ch;
 }
 
 .looper-slide.show {
@@ -274,7 +291,7 @@ main {
   margin: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--stroke);
+  border: 1px solid color-mix(in srgb, var(--stroke) 72%, transparent 28%);
   background: #fff;
 }
 
@@ -287,6 +304,8 @@ main {
 
 .location-card {
   margin-top: 1rem;
+  border-left: 3px solid color-mix(in srgb, var(--accent) 60%, var(--stroke) 40%);
+  padding-left: 1rem;
 }
 
 .location-actions {
@@ -298,10 +317,10 @@ main {
 
 .contact .contact-box {
   margin-top: 1rem;
-  border: 1px dashed color-mix(in srgb, var(--brand) 46%, var(--stroke) 54%);
-  border-radius: var(--radius-lg);
-  padding: 1rem;
-  background: color-mix(in srgb, var(--surface-soft) 70%, white 30%);
+  border-left: 3px solid color-mix(in srgb, var(--brand) 56%, var(--stroke) 44%);
+  border-radius: 0;
+  padding: 0.2rem 0 0.2rem 1rem;
+  background: transparent;
 }
 
 .phone-pill {
@@ -313,11 +332,9 @@ main {
 }
 
 .disclaimer {
-  margin: 1.7rem 0;
-  border: 1px solid color-mix(in srgb, #c45f3c 22%, var(--stroke) 78%);
-  border-radius: var(--radius-xl);
-  background: #fff8f4;
-  padding: 1.5rem 1.2rem;
+  margin: 2rem 0 1.2rem;
+  padding: 1.1rem 0.35rem 0;
+  border-top: 1px solid color-mix(in srgb, #c45f3c 24%, var(--stroke) 76%);
 }
 
 .footer {
@@ -418,7 +435,7 @@ main {
 
   .section {
     margin-top: 1rem;
-    padding: 1.4rem 1rem;
+    padding: 1.3rem 0.1rem 0.7rem;
   }
 
   .section-description {
@@ -427,7 +444,7 @@ main {
 
   .text-looper {
     min-height: 12rem;
-    padding: 0.75rem 0;
+    padding: 0.75rem 0 0.5rem 0.8rem;
   }
 
   .looper-slide h3 {
