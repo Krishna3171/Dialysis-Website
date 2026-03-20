@@ -1,6 +1,6 @@
 import CtaButton from './components/CtaButton'
 import Section from './components/Section'
-import TrustCard from './components/TrustCard'
+import TextLooper from './components/TextLooper'
 import './App.css'
 
 const PHONE = '89059999240'
@@ -19,6 +19,21 @@ const services = [
   {
     title: 'Continuous Patient Support',
     text: 'A responsive care team that helps patients and families understand each step of dialysis care.',
+  },
+]
+
+const aboutHighlights = [
+  {
+    title: 'Our Mission',
+    text: 'Deliver dependable dialysis care with empathy, safety, and transparent communication at every visit.',
+  },
+  {
+    title: 'Our Setting',
+    text: 'Located inside Medsovis Hospital, RenoLife provides coordinated care access and trusted medical infrastructure.',
+  },
+  {
+    title: 'Our Promise',
+    text: 'We focus on comfort, consistency, and clear guidance for patients and families throughout treatment.',
   },
 ]
 
@@ -106,22 +121,7 @@ function App() {
           title="Personalized Dialysis Support For Every Stage"
           description="At RenoLife, we combine clinical precision with a warm, respectful patient experience. Our dialysis unit is designed to make treatment days easier for patients and reassuring for families."
         >
-          <div className="about-cards">
-            <article>
-              <h3>Our Mission</h3>
-              <p>
-                Deliver dependable dialysis care with empathy, safety, and transparent communication at every
-                visit.
-              </p>
-            </article>
-            <article>
-              <h3>Our Setting</h3>
-              <p>
-                Located inside Medsovis Hospital, RenoLife provides coordinated care access and trusted medical
-                infrastructure.
-              </p>
-            </article>
-          </div>
+          <TextLooper items={aboutHighlights} intervalMs={8000} />
         </Section>
 
         <Section
@@ -131,14 +131,7 @@ function App() {
           title="Focused Services For Better Routine Care"
           description="Our center provides dialysis-focused support designed around comfort, consistency, and clinical quality."
         >
-          <div className="service-grid">
-            {services.map((service) => (
-              <article key={service.title} className="service-card">
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-              </article>
-            ))}
-          </div>
+          <TextLooper items={services} intervalMs={8000} />
         </Section>
 
         <Section
@@ -148,11 +141,7 @@ function App() {
           title="Built Around Patient Safety and Peace of Mind"
           description="We focus on consistency, cleanliness, and compassionate communication so patients feel informed and supported."
         >
-          <div className="trust-grid">
-            {trustPoints.map((point) => (
-              <TrustCard key={point.title} icon={point.icon} title={point.title} text={point.text} />
-            ))}
-          </div>
+          <TextLooper items={trustPoints} intervalMs={8000} showIcon />
         </Section>
 
         <Section
