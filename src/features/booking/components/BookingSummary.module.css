@@ -1,0 +1,16 @@
+.list {
+  border-bottom: 1px solid var(--lilac-line);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--lilac-line);
+}
+
+.value {
+  font-weight: 600;
+  text-align: right;
+}

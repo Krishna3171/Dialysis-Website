@@ -1,0 +1,6 @@
+.banner {
+  padding: 0.5rem var(--gutter);
+  background: var(--mist);
+  font-size: var(--text-small);
+  text-align: center;
+}

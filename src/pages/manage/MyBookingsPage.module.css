@@ -1,0 +1,14 @@
+.list {
+  border-bottom: 1px solid var(--lilac-line);
+  list-style: none;
+}
+
+.booking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--lilac-line);
+}

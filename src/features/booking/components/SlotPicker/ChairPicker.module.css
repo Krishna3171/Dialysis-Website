@@ -1,0 +1,29 @@
+.station {
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: var(--mist);
+  text-align: center;
+}
+
+.chairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(4.6rem, 22%), 1fr));
+  gap: clamp(0.4rem, 2vw, 1rem);
+}
+
+.chair {
+  --tile-bg: var(--mist);
+  --tile-radius: 20px 20px 6px 6px;
+  --tile-selected-bg: var(--marigold);
+  --tile-selected-border: var(--marigold-deep);
+  --tile-selected-ink: var(--aubergine);
+
+  min-height: 6.5rem;
+  padding-inline: 0.2rem;
+  border-bottom-width: 10px;
+}
+
+.name {
+  font-weight: 600;
+}

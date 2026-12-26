@@ -1,0 +1,39 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.primary {
+  background: var(--marigold);
+  color: var(--aubergine);
+}
+
+.primary:hover {
+  background: #ffc14d;
+}
+
+.secondary {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.secondary:hover {
+  background: rgb(195 169 234 / 25%);
+}

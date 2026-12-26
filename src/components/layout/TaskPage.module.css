@@ -1,0 +1,18 @@
+.page {
+  padding-block: clamp(2rem, 5vw, 4rem) var(--section-space);
+}
+
+.title {
+  font-size: var(--text-h2);
+  scroll-margin-top: 6rem;
+}
+
+.intro {
+  margin-top: 0.75rem;
+}
+
+.content {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}

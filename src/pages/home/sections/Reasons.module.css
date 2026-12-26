@@ -1,0 +1,10 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem 3rem;
+  list-style: none;
+}
+
+.text {
+  margin-top: 0.4rem;
+}

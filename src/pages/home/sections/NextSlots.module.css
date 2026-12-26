@@ -1,0 +1,25 @@
+/* The minimum height keeps the page still while slots load. */
+.list {
+  min-height: 10.5rem;
+  margin-top: 0.75rem;
+  list-style: none;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  border-top: 1px solid #c9b9d2;
+  text-decoration: none;
+}
+
+.slot:hover {
+  text-decoration: underline;
+}
+
+.count {
+  flex-shrink: 0;
+  font-weight: 600;
+}

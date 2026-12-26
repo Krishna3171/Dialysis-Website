@@ -1,0 +1,9 @@
+.sessions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: clamp(0.4rem, 2vw, 0.75rem);
+}
+
+.label {
+  font-weight: 600;
+}

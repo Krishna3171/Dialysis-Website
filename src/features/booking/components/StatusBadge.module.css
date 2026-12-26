@@ -1,0 +1,20 @@
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.awaiting {
+  background: var(--marigold);
+}
+
+.confirmed {
+  background: #1d6b45;
+  color: var(--white);
+}
+
+.cancelled {
+  border: 2px solid var(--plum);
+  color: var(--plum);
+}

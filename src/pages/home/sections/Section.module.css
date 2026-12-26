@@ -1,0 +1,12 @@
+.section {
+  padding-block: var(--section-space);
+}
+
+.tinted {
+  background: var(--mist);
+}
+
+.title {
+  max-width: 20ch;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}

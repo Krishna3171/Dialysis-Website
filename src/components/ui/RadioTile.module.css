@@ -1,0 +1,50 @@
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.5rem;
+  border: 2px solid var(--tile-border, #927a9d);
+  border-radius: var(--tile-radius, var(--radius));
+  background: var(--tile-bg, var(--white));
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.tile:hover {
+  border-color: var(--aubergine);
+}
+
+.tile:has(:checked) {
+  border-color: var(--tile-selected-border, var(--aubergine));
+  background: var(--tile-selected-bg, var(--aubergine));
+  color: var(--tile-selected-ink, var(--white));
+}
+
+.tile:has(:disabled) {
+  border-color: var(--lilac-line);
+  border-style: dashed;
+  background: var(--white);
+  color: var(--plum);
+  cursor: not-allowed;
+}
+
+.tile:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Covers the tile so the whole area is the radio button, while staying invisible. */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}

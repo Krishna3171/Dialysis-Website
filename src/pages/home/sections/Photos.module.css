@@ -1,0 +1,29 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.figure {
+  margin: 0;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.placeholder {
+  display: grid;
+  border: 2px dashed #927a9d;
+  place-items: center;
+}
+
+.caption {
+  margin-top: 0.5rem;
+  font-weight: 600;
+}

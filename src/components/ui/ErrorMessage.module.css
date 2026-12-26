@@ -1,0 +1,8 @@
+.message {
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--error);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--error);
+  font-weight: 600;
+}

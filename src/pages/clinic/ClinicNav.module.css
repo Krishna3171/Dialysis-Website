@@ -1,0 +1,20 @@
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--lilac-line);
+}
+
+.nav a {
+  padding-block: 0.6rem;
+  border-bottom: 4px solid transparent;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  border-color: var(--lilac);
+}
+
+.nav a[aria-current='page'] {
+  border-color: var(--marigold);
+  font-weight: 600;
+}

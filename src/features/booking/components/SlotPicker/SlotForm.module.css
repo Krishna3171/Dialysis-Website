@@ -1,0 +1,22 @@
+.form {
+  display: grid;
+  gap: 2rem;
+}
+
+.summary {
+  --focus: var(--white);
+
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  min-height: 5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--aubergine);
+  color: var(--white);
+}

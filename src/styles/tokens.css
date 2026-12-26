@@ -1,0 +1,25 @@
+:root {
+  --aubergine: #3a1d3b;
+  --plum: #6e5a72;
+  --marigold: #f4ae2b;
+  --marigold-deep: #a56a00;
+  --lilac: #c3a9ea;
+  --lilac-line: #dcd0e2;
+  --mist: #efe8f3;
+  --white: #fff;
+  --error: #a3202c;
+
+  --focus: #7a4fc0;
+
+  --text-small: 1rem;
+  --text-body: 1.125rem;
+  --text-lead: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --text-h3: 1.35rem;
+  --text-h2: clamp(1.8rem, 1.4rem + 1.8vw, 2.7rem);
+  --text-h1: clamp(2.4rem, 1.5rem + 4.2vw, 4.6rem);
+
+  --radius: 6px;
+  --page-width: 1120px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(3.5rem, 8vw, 6.5rem);
+}

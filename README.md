@@ -1,16 +1,36 @@
-# React + Vite
+# RenoLife
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website and booking system for the RenoLife dialysis unit, built with React, Vite and Supabase.
 
-Currently, two official plugins are available:
+**Without Supabase details the site runs as a demo:** slots are samples, payments are pretend, and bookings are
+saved only in the visitor's browser. To connect a real database, follow [supabase/README.md](supabase/README.md).
+It is not ready for real patients until the last section there is done.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Commands
 
-## React Compiler
+- `npm run dev` starts the site locally
+- `npm test` runs all tests, including the database rules on an in-memory Postgres
+- `npm run lint` checks the code
+- `npm run build` makes a production build
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Where things are
 
-## Expanding the ESLint configuration
+| Folder | What it holds |
+| --- | --- |
+| `src/content` | Clinic details, page text and photos |
+| `src/pages` | One folder per page |
+| `src/features` | Rules and components for booking, sign-in and clinic settings |
+| `src/services` | The demo and Supabase backends, chosen in `backend.js` |
+| `src/components` | Shared layout and interface pieces |
+| `src/styles` | Colours, type sizes and base styles |
+| `supabase/migrations` | Database tables, booking rules and access rules |
+| `supabase/tests` | Tests for the database and the code that calls it |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The demo and Supabase backends offer the same functions, so screens never need to know which one is in use.
+The database enforces every booking rule itself. If you change a rule there, change the demo to match.
+
+## Still to add
+
+- **Phone number:** `src/content/clinic.js`
+- **Photos:** put files in `public` and set `src` in `src/content/home.js`
+- **Hours, sessions, chairs and price:** staff change these on the site, under `/clinic/settings`
