@@ -121,7 +121,7 @@ function App() {
           title="Personalized Dialysis Support For Every Stage"
           description="At RenoLife, we combine clinical precision with a warm, respectful patient experience. Our dialysis unit is designed to make treatment days easier for patients and reassuring for families."
         >
-          <TextLooper items={aboutHighlights} intervalMs={8000} />
+          <TextLooper items={aboutHighlights} intervalMs={3000} />
         </Section>
 
         <Section
@@ -131,7 +131,7 @@ function App() {
           title="Focused Services For Better Routine Care"
           description="Our center provides dialysis-focused support designed around comfort, consistency, and clinical quality."
         >
-          <TextLooper items={services} intervalMs={8000} />
+          <TextLooper items={services} intervalMs={3000} />
         </Section>
 
         <Section
@@ -141,7 +141,7 @@ function App() {
           title="Built Around Patient Safety and Peace of Mind"
           description="We focus on consistency, cleanliness, and compassionate communication so patients feel informed and supported."
         >
-          <TextLooper items={trustPoints} intervalMs={8000} showIcon />
+          <TextLooper items={trustPoints} intervalMs={3000} showIcon />
         </Section>
 
         <Section

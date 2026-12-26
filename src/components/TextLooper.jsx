@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-function TextLooper({ items, intervalMs = 8000, showIcon = false }) {
+function TextLooper({ items, intervalMs = 3000, showIcon = false }) {
   const [index, setIndex] = useState(0)
   const [isVisible, setIsVisible] = useState(true)
   const [isPaused, setIsPaused] = useState(false)

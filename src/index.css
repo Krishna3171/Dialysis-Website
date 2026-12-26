@@ -1,18 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #f9f5ef;
-  --surface: #fffdf8;
-  --surface-soft: #f8efe3;
-  --surface-strong: #f6ecdf;
-  --stroke: #e7dac9;
-  --ink-strong: #2f2a22;
-  --ink-soft: #685f53;
+  --bg: #e8f4f8;
+  --surface: #f0f8fc;
+  --surface-soft: #e0f0f7;
+  --surface-strong: #d8ecf2;
+  --stroke: #b8d9e8;
+  --ink-strong: #1a3a47;
+  --ink-soft: #4a6b7c;
 
-  --brand: #3e98b8;
-  --brand-deep: #2f748c;
-  --accent: #f1a667;
-  --accent-deep: #cb7b3d;
+  --brand: #2b7fa3;
+  --brand-deep: #1e5a75;
+  --accent: #67b7d4;
+  --accent-deep: #4a8fb5;
 
   --radius-xl: 24px;
   --radius-lg: 16px;
@@ -30,12 +30,12 @@ html {
 body {
   margin: 0;
   font-family: 'Manrope', sans-serif;
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 19px;
+  line-height: 1.7;
   color: var(--ink-strong);
   background:
-    radial-gradient(circle at 0% 0%, rgba(252, 193, 142, 0.24), transparent 36%),
-    radial-gradient(circle at 100% 10%, rgba(139, 207, 228, 0.2), transparent 34%),
+    radial-gradient(circle at 0% 0%, rgba(103, 183, 212, 0.18), transparent 40%),
+    radial-gradient(circle at 100% 10%, rgba(75, 143, 181, 0.15), transparent 38%),
     var(--bg);
 }
 
@@ -60,16 +60,16 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
 }
 
 h2 {
-  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  font-size: clamp(1.75rem, 4vw, 2.8rem);
 }
 
 h3 {
-  font-size: 1.08rem;
-  margin-bottom: 0.35rem;
+  font-size: 1.32rem;
+  margin-bottom: 0.5rem;
 }
 
 p {
