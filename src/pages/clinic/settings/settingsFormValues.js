@@ -12,18 +12,30 @@ export const NUMBER_FIELDS = [
   },
 ]
 
+/** Where the payment QR code sends money. */
+export const PAYMENT_FIELDS = [
+  {
+    name: 'upiId',
+    label: 'UPI ID',
+    hint: 'Patients pay this account, so check it carefully. Leave it empty to hide the QR code.',
+  },
+  { name: 'upiPayeeName', label: 'Name on the UPI account', maxLength: 50 },
+]
+
 // Inputs hold text, so numbers become text on the way in and go back on the way out.
-const mapNumbers = (values, convert) =>
-  Object.fromEntries(NUMBER_FIELDS.map(({ name }) => [name, convert(values[name])]))
+const mapFields = (fields, values, convert) =>
+  Object.fromEntries(fields.map(({ name }) => [name, convert(values[name])]))
 
 export const toFormValues = ({ opensAt, closesAt, openWeekdays, ...rest }) => ({
   opensAt,
   closesAt,
   openWeekdays,
-  ...mapNumbers(rest, String),
+  ...mapFields(NUMBER_FIELDS, rest, String),
+  ...mapFields(PAYMENT_FIELDS, rest, String),
 })
 
 export const toSettings = (values) => ({
   ...values,
-  ...mapNumbers(values, (text) => (text.trim() === '' ? NaN : Number(text))),
+  ...mapFields(NUMBER_FIELDS, values, (text) => (text.trim() === '' ? NaN : Number(text))),
+  ...mapFields(PAYMENT_FIELDS, values, (text) => text.trim()),
 })

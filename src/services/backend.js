@@ -8,6 +8,6 @@ const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 export const isDemo = !url || !publishableKey
 
 /** The only services the screens use. Both backends offer the same functions. */
-export const { authService, bookingService, settingsService, paymentService } = isDemo
+export const { authService, bookingService, settingsService } = isDemo
   ? createDemoBackend({ storage: window.localStorage })
   : createSupabaseBackend({ url, publishableKey })

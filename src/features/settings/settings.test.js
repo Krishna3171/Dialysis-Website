@@ -14,6 +14,8 @@ const SETTINGS = {
   priceInr: 2000,
   bookingWindowDays: 14,
   maxOpenBookings: 6,
+  upiId: '',
+  upiPayeeName: '',
   closures: ['2026-12-29'],
 }
 
@@ -44,5 +46,6 @@ describe('settings', () => {
     assert.deepEqual(validateSettings(SETTINGS), {})
     const errors = validateSettings({ ...SETTINGS, closesAt: '11:00', chairCount: 0, openWeekdays: [] })
     assert.deepEqual(Object.keys(errors).sort(), ['chairCount', 'closesAt', 'openWeekdays'])
+    assert.deepEqual(Object.keys(validateSettings({ ...SETTINGS, upiId: 'clinic' })), ['upiId', 'upiPayeeName'])
   })
 })

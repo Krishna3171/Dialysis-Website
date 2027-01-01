@@ -4,7 +4,7 @@ import { useAuth } from '../../features/auth/AuthContext.js'
 import { toStoredPatient } from '../../features/booking/validatePatient.js'
 import { useAsyncAction } from '../../hooks/useAsyncAction.js'
 import { ERROR_CODE } from '../../services/AppError.js'
-import { bookingService, paymentService } from '../../services/backend.js'
+import { bookingService } from '../../services/backend.js'
 
 export const BOOKING_STEP = { SLOT: 'slot', DETAILS: 'details', SIGN_IN: 'sign-in', REVIEW: 'review' }
 
@@ -26,8 +26,6 @@ export function useBookingFlow() {
 
   const booking = useAsyncAction(async () => {
     try {
-      // A real payment must hold the slot first. The demo has no money to protect.
-      await paymentService?.pay()
       const { reference } = await bookingService.createBooking({ slot, patient: toStoredPatient(patient) })
       navigate(`/my-bookings/${reference}`, { replace: true })
     } catch (error) {

@@ -13,6 +13,8 @@ export const toBooking = (row) => ({
   chairNumber: row.chair_number,
   priceInr: row.price_inr,
   status: row.status,
+  paymentStatus: row.payment_status,
+  paymentReference: row.payment_reference,
   patient: {
     name: row.patient_name,
     phone: row.patient_phone,
@@ -33,6 +35,8 @@ export const toSettings = (row, closureRows) => ({
   priceInr: row.price_inr,
   bookingWindowDays: row.booking_window_days,
   maxOpenBookings: row.max_open_bookings,
+  upiId: row.upi_id,
+  upiPayeeName: row.upi_payee_name,
   closures: closureRows.map(({ closed_on }) => closed_on),
 })
 
@@ -46,4 +50,6 @@ export const toSettingsRow = (settings) => ({
   price_inr: settings.priceInr,
   booking_window_days: settings.bookingWindowDays,
   max_open_bookings: settings.maxOpenBookings,
+  upi_id: settings.upiId,
+  upi_payee_name: settings.upiPayeeName,
 })

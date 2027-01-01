@@ -1,7 +1,6 @@
 import { createStore } from './createStore.js'
 import { createDemoAuth } from './demoAuth.js'
 import { createDemoBookings } from './demoBookings.js'
-import { createDemoPayments } from './demoPayments.js'
 import { createDemoSettings } from './demoSettings.js'
 
 export function createDemoBackend({ storage, getNow = Date.now, delayMs = 250 }) {
@@ -13,7 +12,6 @@ export function createDemoBackend({ storage, getNow = Date.now, delayMs = 250 })
   return {
     authService,
     settingsService,
-    paymentService: createDemoPayments({ wait }),
     bookingService: createDemoBookings({
       store: createStore(storage, 'appointments', []),
       getUser: authService.getUser,

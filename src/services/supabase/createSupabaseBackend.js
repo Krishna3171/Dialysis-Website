@@ -10,7 +10,5 @@ export function createSupabaseBackend({ url, publishableKey }) {
     authService: createSupabaseAuth(client),
     bookingService: createSupabaseBookings(client),
     settingsService: createSupabaseSettings(client),
-    // Online payment comes in the next stage.
-    paymentService: null,
   }
 }

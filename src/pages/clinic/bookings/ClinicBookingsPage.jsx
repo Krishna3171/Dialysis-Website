@@ -9,8 +9,8 @@ import styles from './ClinicBookingsPage.module.css'
 
 export default function ClinicBookingsPage() {
   const { data: bookings, error, isLoading, reload } = useAsyncData(bookingService.listClinicBookings)
-  const change = useAsyncAction(async (applyChange, reference) => {
-    await applyChange(reference)
+  const change = useAsyncAction(async (applyChange, ...args) => {
+    await applyChange(...args)
     reload()
   })
 
@@ -28,6 +28,9 @@ export default function ClinicBookingsPage() {
               booking={booking}
               isBusy={change.isPending}
               onConfirm={() => change.run(bookingService.confirmBooking, booking.reference)}
+              onPaymentChange={(paymentStatus) =>
+                change.run(bookingService.setPaymentStatus, booking.reference, paymentStatus)
+              }
               onCancel={() => change.run(bookingService.cancelBooking, booking.reference)}
             />
           ))}

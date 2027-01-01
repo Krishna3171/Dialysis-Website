@@ -9,7 +9,7 @@ import { settingsService } from '../../../services/backend.js'
 import { focusField } from '../../../utils/focusField.js'
 import SessionPreview from './SessionPreview.jsx'
 import styles from './SettingsForm.module.css'
-import { NUMBER_FIELDS, toFormValues, toSettings } from './settingsFormValues.js'
+import { NUMBER_FIELDS, PAYMENT_FIELDS, toFormValues, toSettings } from './settingsFormValues.js'
 import WeekdayField from './WeekdayField.jsx'
 
 export default function SettingsForm({ settings, onSaved }) {
@@ -62,6 +62,11 @@ export default function SettingsForm({ settings, onSaved }) {
         ))}
       </div>
       <SessionPreview settings={nextSettings} />
+      <div className={styles.grid}>
+        {PAYMENT_FIELDS.map(({ name, ...labels }) => (
+          <TextField key={name} autoComplete="off" {...labels} {...fieldProps(name)} />
+        ))}
+      </div>
       <p>Bookings already made keep their time and price. Any that no longer fit are marked on the bookings page.</p>
       <ErrorMessage error={save.error} />
       <div className={styles.save}>

@@ -1,0 +1,10 @@
+.panel {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--lilac-line);
+}
+
+.title {
+  font-size: var(--text-h3);
+}

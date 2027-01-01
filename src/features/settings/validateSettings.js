@@ -1,4 +1,5 @@
 import { parseTime } from '../../utils/clinicTime.js'
+import { isUpiId } from '../payment/upi.js'
 
 /** Allowed ranges. The database enforces the same ones. */
 export const SETTING_LIMITS = {
@@ -24,6 +25,10 @@ export function validateSettings(settings) {
       errors[name] = `Enter a whole number from ${min} to ${max}`
     }
   }
+
+  // An empty UPI ID is fine: it turns the QR code off.
+  if (settings.upiId && !isUpiId(settings.upiId)) errors.upiId = 'Enter a UPI ID like name@bank'
+  if (settings.upiId && !settings.upiPayeeName) errors.upiPayeeName = 'Enter the name on the UPI account'
 
   const canCompareTimes = !errors.opensAt && !errors.closesAt && !errors.sessionMinutes
   if (

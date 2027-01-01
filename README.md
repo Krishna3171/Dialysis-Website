@@ -2,13 +2,14 @@
 
 Website and booking system for the RenoLife dialysis unit, built with React, Vite and Supabase.
 
-**Without Supabase details the site runs as a demo:** slots are samples, payments are pretend, and bookings are
+**Without Supabase details the site runs as a demo:** slots are samples, no money is taken, and bookings are
 saved only in the visitor's browser. To connect a real database, follow [supabase/README.md](supabase/README.md).
 It is not ready for real patients until the last section there is done.
 
 ## Commands
 
 - `npm run dev` starts the site locally
+- `npm run demo` starts it on sample data, without touching the real database
 - `npm test` runs all tests, including the database rules on an in-memory Postgres
 - `npm run lint` checks the code
 - `npm run build` makes a production build
@@ -19,7 +20,7 @@ It is not ready for real patients until the last section there is done.
 | --- | --- |
 | `src/content` | Clinic details, page text and photos |
 | `src/pages` | One folder per page |
-| `src/features` | Rules and components for booking, sign-in and clinic settings |
+| `src/features` | Rules and components for booking, payment, sign-in and clinic settings |
 | `src/services` | The demo and Supabase backends, chosen in `backend.js` |
 | `src/components` | Shared layout and interface pieces |
 | `src/styles` | Colours, type sizes and base styles |

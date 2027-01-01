@@ -1,0 +1,35 @@
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.code {
+  flex: none;
+  border: 1px solid var(--lilac-line);
+  border-radius: var(--radius);
+}
+
+.details {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 1rem;
+}
+
+.value {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* A computer has no UPI app to open. */
+.phoneOnly {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .phoneOnly {
+    display: block;
+  }
+}

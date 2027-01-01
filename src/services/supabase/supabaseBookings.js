@@ -45,6 +45,9 @@ export function createSupabaseBookings(client) {
         slot_chair: slot.chairNumber,
       }),
 
+    submitPayment: (reference, upiReference) =>
+      callForBooking('submit_payment', { booking_reference: reference, upi_reference: upiReference }),
+
     async listClinicBookings() {
       const rows = await unwrap(client.rpc('get_clinic_bookings'))
       return rows.map((row) => ({ ...toBooking(row.booking), fitsSchedule: row.fits_schedule }))
@@ -53,5 +56,8 @@ export function createSupabaseBookings(client) {
     confirmBooking: (reference) => callForBooking('confirm_booking', { booking_reference: reference }),
 
     cancelBooking: (reference) => callForBooking('cancel_booking', { booking_reference: reference }),
+
+    setPaymentStatus: (reference, paymentStatus) =>
+      callForBooking('set_payment_status', { booking_reference: reference, new_status: paymentStatus }),
   }
 }

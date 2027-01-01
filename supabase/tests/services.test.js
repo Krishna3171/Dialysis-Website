@@ -46,6 +46,13 @@ describe('website services on the database', () => {
       code: 'slot-unavailable',
     })
 
+    const paid = await patientBookings.submitPayment(booking.reference, '123456789012')
+    assert.equal(paid.paymentReference, '123456789012')
+    assert.equal(
+      (await staffBookings.setPaymentStatus(booking.reference, 'received')).paymentStatus,
+      'received',
+    )
+
     assert.equal((await staffBookings.confirmBooking(booking.reference)).status, 'confirmed')
     const moved = await patientBookings.rescheduleBooking(booking.reference, {
       startsAt: second.startsAt,
@@ -63,7 +70,7 @@ describe('website services on the database', () => {
     assert.equal(settings.opensAt, '09:00')
     assert.deepEqual(settings.closures, [])
 
-    const changed = { ...settings, chairCount: 6, opensAt: '08:30', openWeekdays: [1, 2] }
+    const changed = { ...settings, chairCount: 6, opensAt: '08:30', openWeekdays: [1, 2], upiId: 'clinic@okbank', upiPayeeName: 'RenoLife' }
     await assert.rejects(patientSettings.saveSettings(changed), { code: 'staff-only' })
     await staffSettings.saveSettings(changed)
     assert.deepEqual(await patientSettings.getSettings(), changed)

@@ -66,6 +66,25 @@ describe('demo backend', () => {
     })
   })
 
+  it('takes a payment from sent to received, then refunded after cancellation', async () => {
+    const { bookingService } = backend
+    const first = await book(slots[0])
+    const second = await book(slots[1])
+    await bookingService.submitPayment(first.reference, '123456789012')
+    await assert.rejects(bookingService.submitPayment(second.reference, '123456789012'), {
+      code: ERROR_CODE.PAYMENT_REFERENCE_USED,
+    })
+
+    const received = await bookingService.setPaymentStatus(first.reference, 'received')
+    assert.equal(received.paymentStatus, 'received')
+    await assert.rejects(bookingService.setPaymentStatus(first.reference, 'refunded'), {
+      code: ERROR_CODE.NOT_ALLOWED,
+    })
+    await bookingService.cancelBooking(first.reference)
+    const refunded = await bookingService.setPaymentStatus(first.reference, 'refunded')
+    assert.equal(refunded.paymentStatus, 'refunded')
+  })
+
   it('hides bookings from other accounts', async () => {
     const { reference } = await book(slots[0])
     await backend.authService.verifyCode('ravi@example.com', '123456')

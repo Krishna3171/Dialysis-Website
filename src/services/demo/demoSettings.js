@@ -10,11 +10,16 @@ const DEFAULT_SETTINGS = {
   priceInr: 2000,
   bookingWindowDays: 14,
   maxOpenBookings: 6,
+  // Not a real UPI address, so nobody can pay it by mistake.
+  upiId: 'demo@example',
+  upiPayeeName: 'RenoLife demo',
   closures: [],
 }
 
 export function createDemoSettings({ storage, wait }) {
-  const store = createStore(storage, 'settings', DEFAULT_SETTINGS)
+  const savedStore = createStore(storage, 'settings', {})
+  // Settings saved by an older demo may lack newer ones.
+  const store = { ...savedStore, read: () => ({ ...DEFAULT_SETTINGS, ...savedStore.read() }) }
   const update = (changes) => store.write({ ...store.read(), ...changes })
 
   return {

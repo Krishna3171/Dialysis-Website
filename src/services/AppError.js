@@ -5,6 +5,7 @@ export const ERROR_CODE = {
   NOT_ALLOWED: 'not-allowed',
   NOT_SIGNED_IN: 'not-signed-in',
   STAFF_ONLY: 'staff-only',
+  PAYMENT_REFERENCE_USED: 'payment-reference-used',
   WRONG_CODE: 'wrong-code',
   TOO_MANY_EMAILS: 'too-many-emails',
   UNEXPECTED: 'unexpected',
@@ -18,6 +19,8 @@ const MESSAGES = {
   [ERROR_CODE.NOT_ALLOWED]: 'This booking can no longer be changed.',
   [ERROR_CODE.NOT_SIGNED_IN]: 'Sign in to continue.',
   [ERROR_CODE.STAFF_ONLY]: 'Only clinic staff can do that.',
+  [ERROR_CODE.PAYMENT_REFERENCE_USED]:
+    'That reference number belongs to another booking. Check the number, or call the clinic.',
   [ERROR_CODE.WRONG_CODE]: 'That code is wrong or has expired. Check it, or ask for a new one.',
   [ERROR_CODE.TOO_MANY_EMAILS]: 'Too many codes requested. Wait a few minutes, then try again.',
   [ERROR_CODE.UNEXPECTED]: 'Something went wrong. Check your connection and try again.',

@@ -4,8 +4,9 @@ import { BOOKING_STATUS } from '../../../features/booking/bookingStatus.js'
 import StatusBadge from '../../../features/booking/components/StatusBadge.jsx'
 import { formatSlot } from '../../../features/booking/formatSlot.js'
 import styles from './ClinicBooking.module.css'
+import ClinicPayment from './ClinicPayment.jsx'
 
-export default function ClinicBooking({ booking, isBusy, onConfirm, onCancel }) {
+export default function ClinicBooking({ booking, isBusy, onConfirm, onCancel, onPaymentChange }) {
   const { reference, patient, status, fitsSchedule } = booking
   const isActive = status !== BOOKING_STATUS.CANCELLED
   const [isCancelling, setIsCancelling] = useState(false)
@@ -26,6 +27,8 @@ export default function ClinicBooking({ booking, isBusy, onConfirm, onCancel }) 
           This no longer matches the clinic’s hours, sessions or chairs. Call the patient to move it.
         </p>
       )}
+
+      <ClinicPayment booking={booking} isBusy={isBusy} onChange={onPaymentChange} />
 
       {isActive && !isCancelling && (
         <div className={styles.actions}>
